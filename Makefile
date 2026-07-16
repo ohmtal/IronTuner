@@ -10,16 +10,13 @@ EMSCRIPTEN_TOOLCHAIN := /usr/lib/emscripten/cmake/Modules/Platform/Emscripten.cm
 
 # Android config:
 # Your assets must be in subdirectory assets!
-#TODO: Change the path /opt/android to where you installed android studio !
-# NDK_DIRS := $(wildcard /opt/android/sdk/ndk/*/)
-NDK_DIRS := $(wildcard $ANDROID_SDK_ROOT/ndk/*/)
-
-
+ANDROID_SDK_ROOT ?= /opt/android/sdk
+NDK_DIRS := $(wildcard $(ANDROID_SDK_ROOT)/ndk/*/)
 ANDROID_PROJ_DIR := android
 ANDROID_NDK_HOME := $(lastword $(sort $(NDK_DIRS)))
-# ANDROID_NDK_HOME := $(shell @ls -d /opt/android/sdk/ndk/*/ | sort -V | tail -n 1)
-# ANDROID_PLATFORM := android-24
 ANDROID_PLATFORM := 21
+
+
 
 
 # Parallel Build Detection
@@ -67,10 +64,6 @@ info:
 	@echo "            NOTE: you need to install NDK(side by side) and CMake in Android Studio"
 	@echo "            NOTE: use the path you installed SDK in the following lines:"
 	@echo "            export ANDROID_HOME=/opt/android/sdk"
-	@echo "            export ANDROID_SDK_ROOT=/opt/android/sdk"
-	@echo "            export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
-	@echo "            export JAVA_HOME=/opt/android-studio/jbr/"
-	@echo "            sudo pacman -S gradle"
 	@echo "Emscripten: sudo pacman -S emscripten"
 	@echo "            testing @bash:"
 	@echo "            source /etc/profile.d/emscripten.sh"
